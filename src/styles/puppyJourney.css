@@ -1,0 +1,779 @@
+/* ══════════════════════════════════════════════════════════════
+   YOUR PUPPY JOURNEY — Sticky Phone + Step-Driven WhatsApp Chat
+   ══════════════════════════════════════════════════════════════ */
+
+.journey-section {
+  background: var(--bg-journey-amber);
+  width: 100%;
+  padding: var(--sp-12) 0 var(--sp-10);
+  margin: 0;
+  border: none;
+  position: relative;
+  overflow: visible; /* Must not be hidden so sticky works */
+}
+
+/* Smooth top gradient blend into the cream/sand section above (#FBF0D4 / #F7E2B6) */
+.journey-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(180deg, #FBF0D4 0%, rgba(251, 240, 212, 0.6) 35%, rgba(241, 198, 130, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.journey-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .journey-inner {
+    padding: 0 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .journey-inner {
+    padding: 0 54px;
+  }
+}
+
+/* ── Left-Aligned Section Header ────────────────────────────── */
+.journey-header {
+  max-width: 620px;
+  margin-bottom: var(--sp-8);
+  background: transparent;
+  border: none;
+}
+
+.journey-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #2B160C;
+  margin-bottom: var(--sp-3);
+  background: transparent;
+}
+
+.journey-sub {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: #4A3222;
+  line-height: 1.55;
+  max-width: 500px;
+  background: transparent;
+}
+
+@media (min-width: 1440px) {
+  .journey-sub {
+    font-size: 1.15rem;
+  }
+}
+
+/* ── 2-Column Grid (Phone Sticks ONLY Across Steps 1–3) ─────── */
+.journey-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  align-items: start;
+  background: transparent;
+  border: none;
+}
+
+@media (min-width: 900px) {
+  .journey-steps-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--sp-10);
+    align-items: stretch;
+  }
+}
+
+/* ── Left Steps Column ──────────────────────────────────────── */
+.journey-steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  background: transparent;
+  border: none;
+}
+
+@media (min-width: 900px) {
+  .journey-steps-col {
+    gap: 140px;
+    padding-top: var(--sp-4);
+    padding-bottom: 60px;
+  }
+}
+
+.journey-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.journey-step.inactive {
+  opacity: 0.42;
+  background: transparent;
+}
+
+.journey-step.inactive:hover {
+  opacity: 0.72;
+}
+
+.journey-step.active {
+  opacity: 1;
+  background: transparent;
+}
+
+.journey-step-num {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  margin-top: 2px;
+}
+
+.journey-step.active .journey-step-num {
+  background: #9C4318;
+  color: #FFFFFF;
+  border: 2px solid #2B160C;
+  box-shadow: 0 3px 0 #2B160C;
+}
+
+.journey-step.inactive .journey-step-num {
+  background: #FBF3E4;
+  color: #7D624E;
+  border: 2px solid #9E846C;
+}
+
+.journey-step-text h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: #2B160C;
+  margin-bottom: var(--sp-2);
+}
+
+@media (min-width: 768px) {
+  .journey-step-text h3 {
+    font-size: 1.75rem;
+  }
+}
+
+.journey-step-text p {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: #4A3222;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+@media (min-width: 1440px) {
+  .journey-step-text p {
+    font-size: 1.05rem;
+  }
+}
+
+/* ── Right Column: Sticky Tilted Phone + Mascot ─────────────── */
+.journey-phone-col {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  background: transparent;
+  border: none;
+}
+
+.journey-phone-sticky {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+@media (min-width: 900px) {
+  .journey-phone-sticky {
+    position: sticky;
+    top: 104px;
+    align-self: flex-start;
+  }
+}
+
+.phone-stage {
+  position: relative;
+  width: 100%;
+  max-width: 345px;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+@media (min-width: 768px) {
+  .phone-stage {
+    max-width: 375px;
+  }
+}
+
+/* ── Mascot at Bottom-Left of Phone ─────────────────────────── */
+.phone-mascot-wrap {
+  position: absolute;
+  bottom: -8px;
+  left: -20px;
+  width: 78px;
+  z-index: 6;
+  pointer-events: none;
+  display: block;
+}
+
+@media (min-width: 480px) {
+  .phone-mascot-wrap {
+    left: -58px;
+    width: 95px;
+  }
+}
+
+@media (min-width: 900px) {
+  .phone-mascot-wrap {
+    left: -82px;
+    bottom: -8px;
+    width: 110px;
+  }
+}
+
+.phone-mascot-svg {
+  width: 92px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(43, 22, 12, 0.16));
+}
+
+@media (min-width: 900px) {
+  .phone-mascot-svg {
+    width: 108px;
+  }
+}
+
+.mascot-photos-callout {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: #FFFFFF;
+  border: 2px solid #2B160C;
+  border-radius: 16px;
+  padding: 2px 12px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(43, 22, 12, 0.15);
+  animation: popIn 0.3s var(--ease-out);
+}
+
+.mascot-photos-callout span {
+  font-family: var(--font-handwritten);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2B160C;
+  line-height: 1.15;
+}
+
+/* ── Tilted iPhone Smartphone Frame ────────────────────────── */
+.phone-frame {
+  position: relative;
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(145deg, #3A1F12 0%, #241108 60%, #190B05 100%);
+  border: 2.5px solid #160903;
+  border-radius: 44px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+    10px 14px 0 rgba(43, 22, 12, 0.16),
+    0 22px 42px rgba(43, 22, 12, 0.22);
+  transform: rotate(0deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .phone-frame {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* iPhone Side Hardware Buttons */
+.phone-side-btn {
+  position: absolute;
+  width: 4px;
+  background: #2B160C;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.phone-side-btn-left-top {
+  left: -5px;
+  top: 96px;
+  height: 30px;
+}
+
+.phone-side-btn-left-bot {
+  left: -5px;
+  top: 136px;
+  height: 30px;
+}
+
+.phone-side-btn-right {
+  right: -5px;
+  top: 114px;
+  height: 46px;
+}
+
+.phone-screen {
+  width: 100%;
+  background: #FAF3E4;
+  border-radius: 33px;
+  overflow: hidden;
+  border: 1.5px solid #160903;
+  display: flex;
+  flex-direction: column;
+}
+
+/* iPhone Status Bar + Dynamic Island */
+.phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 18px 6px;
+  background: #FFFFFF;
+}
+
+.phone-time {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2B160C;
+  letter-spacing: 0.01em;
+}
+
+.phone-dynamic-island {
+  width: 78px;
+  height: 20px;
+  background: #1B0D06;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.phone-speaker {
+  width: 24px;
+  height: 4px;
+  background: #362015;
+  border-radius: 4px;
+}
+
+.phone-camera {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4B6A88 0%, #141923 70%);
+  border: 1px solid #2F1A10;
+}
+
+.phone-signals {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sig-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+}
+
+.sig-bars i {
+  display: block;
+  width: 2px;
+  background: #2B160C;
+  border-radius: 1px;
+}
+.sig-bars i:nth-child(1) { height: 3px; }
+.sig-bars i:nth-child(2) { height: 5px; }
+.sig-bars i:nth-child(3) { height: 7px; }
+.sig-bars i:nth-child(4) { height: 9px; }
+
+.sig-battery {
+  width: 17px;
+  height: 9px;
+  border: 1.4px solid #2B160C;
+  border-radius: 2.5px;
+  padding: 1px;
+  position: relative;
+}
+
+.sig-battery::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 2px;
+  width: 1.5px;
+  height: 3.5px;
+  background: #2B160C;
+  border-radius: 0 1px 1px 0;
+}
+
+.sig-battery i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2B160C;
+  border-radius: 1px;
+}
+
+/* White Top Header */
+.phone-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 12px;
+  background: #FFFFFF;
+  border-bottom: 1.8px solid #2B160C;
+}
+
+.chat-avatar-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #2B160C;
+  flex-shrink: 0;
+}
+
+.chat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #2B160C;
+  line-height: 1.2;
+}
+
+.chat-status {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #6E5343;
+  transition: color 0.2s ease;
+}
+
+.chat-status.is-typing {
+  color: #1B7A43;
+  font-weight: 600;
+}
+
+/* Chat Body */
+.phone-body {
+  position: relative;
+  min-height: 365px;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #FAF3E4;
+  overflow: hidden;
+}
+
+.paw-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 14px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paw-print {
+  font-size: 1.35rem;
+  text-align: center;
+}
+.paw-print:nth-child(odd)  { transform: rotate(14deg); }
+.paw-print:nth-child(even) { transform: rotate(-16deg); }
+
+.chat-state {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: popIn 0.35s var(--ease-out);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-bubble {
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1.8px solid #2B160C;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #2B160C;
+  box-shadow: 0 2px 6px rgba(43, 22, 12, 0.08);
+}
+
+.chat-bubble.outgoing {
+  background: #F2C572;
+  align-self: flex-end;
+  max-width: 84%;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.incoming {
+  background: #FFFFFF;
+  align-self: flex-start;
+  max-width: 94%;
+  border-bottom-left-radius: 4px;
+}
+
+/* Breed Chips inside Step 1 Bubble */
+.breed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.breed-chip {
+  background: #F5D69B;
+  color: #2B160C;
+  border: 1.6px solid #2B160C;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.breed-chip:hover,
+.breed-chip.selected {
+  background: #9C4318;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Step 2 Photo Cards */
+.chat-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.chat-photo-card {
+  background: #FFFFFF;
+  border: 1.8px solid #2B160C;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(43, 22, 12, 0.1);
+}
+
+.chat-photo-card img {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+}
+
+.chat-photo-card span {
+  display: block;
+  padding: 5px 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2B160C;
+  text-align: center;
+}
+
+/* Step 3 Delivery Route Graphic */
+.delivery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.delivery-route-svg {
+  width: 100%;
+  height: auto;
+  background: #FAF3E4;
+  border: 1.4px dashed #C49B6C;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+/* Bottom Input Bar */
+.phone-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border-top: 1.8px solid #2B160C;
+}
+
+/* iPhone Home Indicator Pill */
+.phone-home-bar {
+  background: #FFFFFF;
+  padding: 6px 0 9px;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-home-bar span {
+  width: 108px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #2B160C;
+  opacity: 0.3;
+}
+
+/* Real-time WhatsApp Typing Indicator Bubble */
+.typing-indicator-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.typing-indicator-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border: 2.4px solid #2B160C;
+  border-radius: 20px;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 2px 6px rgba(43, 22, 12, 0.1);
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.typing-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2B160C;
+  display: block;
+  animation: whatsappTypingDot 1.15s infinite ease-in-out;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes whatsappTypingDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.phone-input-placeholder {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: #5C4332;
+  cursor: pointer;
+}
+
+.phone-input-placeholder:hover {
+  color: #2B160C;
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  background: #1B7A43;
+  border: 1.6px solid #2B160C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.send-btn:hover {
+  background: #156235;
+  transform: scale(1.08);
+}
+
+/* ── Bottom CTA Outside Sticky Area ─────────────────────────── */
+.journey-footer-cta {
+  margin-top: var(--sp-8);
+  display: flex;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+}

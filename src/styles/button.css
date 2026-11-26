@@ -1,0 +1,33 @@
+/* src/styles/button.css */
+
+.btn {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--border-radius);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid var(--color-accent-rust);
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-accent-rust);
+  color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-burnt);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent-rust);
+}
+
+.btn-secondary:hover {
+  background: var(--color-accent-rust);
+  color: var(--color-text-light);
+}

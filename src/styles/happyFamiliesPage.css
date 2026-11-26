@@ -1,0 +1,413 @@
+/* ══════════════════════════════════════════════════════════════
+   HAPPY FAMILIES PAGE — Warm Lined Pinboard, Note Card & Masonry
+   Matches reference screenshots exactly.
+   ══════════════════════════════════════════════════════════════ */
+
+.hf-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.hf-pinboard-section {
+  position: relative;
+  background-color: #FBF0D4;
+  background-image:
+    linear-gradient(180deg, #FBF0D4 0%, #F7E8C3 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 63px,
+      rgba(156, 67, 24, 0.055) 63px,
+      rgba(156, 67, 24, 0.055) 64px
+    );
+  background-blend-mode: multiply;
+  padding: 52px 0 0;
+}
+
+@media (min-width: 768px) {
+  .hf-pinboard-section {
+    padding: 68px 0 0;
+  }
+}
+
+.hf-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .hf-container {
+    padding: 0 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hf-container {
+    padding: 0 54px;
+  }
+}
+
+/* ═══ TWO-COLUMN HEADER ═══ */
+.hf-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+@media (min-width: 900px) {
+  .hf-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    margin-bottom: 68px;
+  }
+}
+
+.hf-hero-left {
+  text-align: left;
+  max-width: 620px;
+}
+
+.hf-eyebrow {
+  font-family: var(--font-handwritten);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #8A4A22;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.hf-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.1rem, 6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #2B160C;
+  margin-bottom: 20px;
+}
+
+.hf-heading-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hf-heart-svg {
+  width: clamp(30px, 3.6vw, 44px);
+  height: auto;
+  flex-shrink: 0;
+  transform: translateY(4px);
+}
+
+.hf-subcopy {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #4A3222;
+  margin-bottom: 18px;
+  max-width: 550px;
+}
+
+.hf-count-line {
+  font-family: var(--font-handwritten);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #8A4A22;
+}
+
+/* Right Column: Ruled Lined-Paper Note Card with Blue Tape */
+.hf-hero-right {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 900px) {
+  .hf-hero-right {
+    justify-content: flex-end;
+  }
+}
+
+.hf-note-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: #FFFFFF;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 27px,
+    rgba(195, 175, 150, 0.25) 27px,
+    rgba(195, 175, 150, 0.25) 28px
+  );
+  padding: 28px 26px 22px;
+  border-radius: 3px;
+  box-shadow:
+    0 10px 24px rgba(43, 22, 12, 0.1),
+    0 2px 6px rgba(43, 22, 12, 0.06);
+  transform: rotate(1.2deg);
+}
+
+.hf-note-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 66px;
+  height: 20px;
+  background: rgba(196, 220, 238, 0.85);
+  border: 1px solid rgba(120, 145, 165, 0.2);
+}
+
+.hf-note-quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #2B160C;
+  margin-bottom: 12px;
+}
+
+.hf-note-cite {
+  font-family: var(--font-handwritten);
+  font-style: normal;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #9C4318;
+  display: block;
+}
+
+/* ═══ 4-COLUMN MASONRY POLAROID WALL ═══ */
+.hf-polaroid-masonry {
+  column-count: 1;
+  column-gap: 28px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 640px) {
+  .hf-polaroid-masonry {
+    column-count: 2;
+    column-gap: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hf-polaroid-masonry {
+    column-count: 4;
+    column-gap: 30px;
+  }
+}
+
+.hf-polaroid-card {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 34px;
+  background: #FFFFFF;
+  border: 1px solid rgba(43, 22, 12, 0.1);
+  border-radius: 3px;
+  padding: 12px 12px 24px;
+  box-shadow:
+    0 10px 22px rgba(43, 22, 12, 0.12),
+    0 2px 6px rgba(43, 22, 12, 0.06);
+  text-align: center;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+}
+
+.hf-polaroid-card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.03);
+  box-shadow:
+    0 18px 34px rgba(43, 22, 12, 0.18),
+    0 4px 10px rgba(43, 22, 12, 0.1);
+  z-index: 5;
+}
+
+.hf-tape-strip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 68px;
+  height: 20px;
+  background: var(--tape-color, rgba(241, 212, 154, 0.72));
+  border: 1px solid rgba(43, 22, 12, 0.08);
+  pointer-events: none;
+}
+
+.hf-photo-frame {
+  width: 100%;
+  aspect-ratio: var(--photo-aspect, 3 / 4);
+  background: #F7E2B6;
+  overflow: hidden;
+}
+
+.hf-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.hf-photo-caption {
+  font-family: var(--font-handwritten);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #2B160C;
+  margin-top: 12px;
+  margin-bottom: -8px;
+  padding: 0 4px;
+}
+
+/* ── Closing Sign-Off ───────────────────────────────────────── */
+.hf-closing-signoff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 0 36px;
+}
+
+.hf-mascot-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.hf-aww-bubble {
+  background: #FFFFFF;
+  color: #2B160C;
+  border: 2px solid #2B160C;
+  border-radius: 16px;
+  padding: 4px 14px;
+  font-family: var(--font-handwritten);
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(43, 22, 12, 0.14);
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.hf-aww-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #FFFFFF;
+}
+
+.hf-mascot-svg {
+  width: 112px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(43, 22, 12, 0.16));
+  animation: float 3s ease-in-out infinite;
+}
+
+.hf-signoff-caption {
+  font-family: var(--font-handwritten);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #9C4318;
+}
+
+/* ── Curved Wave into Dark Espresso Footer ──────────────────── */
+.hf-footer-wave {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.hf-wave-svg {
+  width: 100%;
+  height: 68px;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hf-wave-svg {
+    height: 92px;
+  }
+}
+
+/* ── Polaroid Lightbox Modal ────────────────────────────────── */
+.hf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 11, 4, 0.74);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1200;
+}
+
+.hf-modal-polaroid {
+  background: #FFFFFF;
+  border: 2.5px solid #2B160C;
+  border-radius: 10px;
+  padding: 16px 16px 26px;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.hf-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #2B160C;
+  color: #2B160C;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hf-modal-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #F7E2B6;
+  margin-bottom: 14px;
+}
+
+.hf-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.hf-modal-caption {
+  font-family: var(--font-handwritten);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #2B160C;
+  line-height: 1.25;
+}

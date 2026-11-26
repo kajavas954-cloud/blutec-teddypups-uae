@@ -1,0 +1,458 @@
+/* ═══════════════════════════════════════════════════════
+   Gone Home Page — Pinboard + Ticket Cards
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Page base ── */
+.gh-page {
+  min-height: 100vh;
+  background: #FBF0D4;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pinboard section with faint vertical rule lines */
+.gh-pinboard-section {
+  position: relative;
+  padding: 100px 0 70px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(190, 150, 100, 0.07) 59px,
+      rgba(190, 150, 100, 0.07) 60px
+    );
+}
+
+/* Scattered paw prints */
+.gh-pinboard-section::before,
+.gh-pinboard-section::after {
+  content: "🐾";
+  position: absolute;
+  font-size: 1.3rem;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.gh-pinboard-section::before { top: 160px; left: 5%;  transform: rotate(-25deg); }
+.gh-pinboard-section::after  { top: 380px; right: 4%; transform: rotate(18deg); }
+
+/* ── Container — full width with small edge padding ── */
+.gh-container {
+  max-width: 100%;
+  width: 100%;
+  padding: 0 32px;
+  position: relative;
+  box-sizing: border-box;
+}
+.gh-container::before,
+.gh-container::after {
+  content: "🐾";
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.gh-container::before { bottom: 200px; left: 10%;  transform: rotate(40deg); }
+.gh-container::after  { bottom: 80px;  right: 12%; transform: rotate(-30deg); }
+
+
+/* ═══ HERO GRID ═══ */
+.gh-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 64px;
+}
+
+/* Left column */
+.gh-hero-left {
+  max-width: 640px;
+}
+
+.gh-eyebrow {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: #9B6B44;
+  margin-bottom: 8px;
+}
+
+/* ── GIANT two-line heading (image 1 reference) ── */
+.gh-heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 800;
+  color: #2B160C;
+  line-height: 0.95;
+  margin: 0 0 22px 0;
+  letter-spacing: -0.02em;
+}
+
+/* "home" line sits on its own line via block span */
+.gh-heading-line {
+  display: block;
+}
+
+/* Heart icon — matches image 1 exactly */
+.gh-heading-heart {
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -6px;
+}
+
+.gh-subcopy {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #5A3A20;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+.gh-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 9999px;
+  background: #9C4318;
+  color: #FFF;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  box-shadow: 0 3px 12px rgba(156, 67, 24, 0.25);
+}
+.gh-cta-btn:hover {
+  background: #B85420;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(156, 67, 24, 0.35);
+}
+.gh-cta-btn .btn-arrow {
+  font-size: 1.1em;
+  transition: transform 0.2s;
+}
+.gh-cta-btn:hover .btn-arrow { transform: translateX(3px); }
+
+
+/* ── Right column — striped counter + tickets home badge (image 1) ── */
+.gh-hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: 20px;
+}
+
+/* Puppy sitting above the counter */
+.gh-badge-puppy {
+  width: 90px;
+  margin-bottom: -4px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Striped counter box — matches image 1 "tickets home" label */
+.gh-badge-counter {
+  position: relative;
+  background: #FAF0DA;
+  border: 2.2px solid #3B2114;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(43, 22, 12, 0.18);
+  min-width: 140px;
+}
+
+/* Diagonal stripes top bar */
+.gh-badge-counter-stripes {
+  height: 22px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #D4A04A,
+    #D4A04A 5px,
+    #E8C47A 5px,
+    #E8C47A 10px
+  );
+  border-bottom: 2px solid #3B2114;
+}
+
+.gh-badge-counter-label {
+  display: block;
+  padding: 10px 20px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  color: #3B2114;
+  text-align: center;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   TICKET GRID
+   ═══════════════════════════════════════════════════════ */
+.gh-tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+
+/* ── Single ticket wrapper — clips stub for tear effect ── */
+.gh-ticket {
+  position: relative;
+  display: flex;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(43, 22, 12, 0.1);
+  overflow: visible; /* allow stub to slide outside */
+  cursor: pointer;
+}
+
+/* Body panel */
+.gh-ticket-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 12px 14px;
+  background: #FAF0DA;
+  border: 1.8px solid #3B2114;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1;
+}
+
+/* Dashed perf line is now on body's right edge via box-shadow trick */
+.gh-ticket-body::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 0;
+  border-right: 2px dashed rgba(59, 33, 20, 0.35);
+}
+
+/* Semicircle notches on body side */
+.gh-ticket-body::before {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FBF0D4;
+  border: 1.8px solid #3B2114;
+  z-index: 3;
+}
+
+/* Top label */
+.gh-ticket-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.6rem;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  color: #9B6B44;
+  margin-bottom: 10px;
+}
+
+/* Portrait + info row */
+.gh-ticket-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.gh-ticket-portrait {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2.5px solid #3B2114;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #E8D5B5;
+}
+
+.gh-ticket-info { min-width: 0; }
+
+.gh-ticket-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #2B160C;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gh-ticket-breed {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  color: #7A5635;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* Route strip — image 2 style: plain text with arrow, no filled bg */
+.gh-ticket-route {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #3B2114;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1.5px solid rgba(59, 33, 20, 0.15);
+}
+
+.gh-route-arrow {
+  font-size: 1em;
+  letter-spacing: 0;
+  color: #9B6B44;
+}
+
+.gh-route-dest {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gh-route-heart {
+  font-size: 0.7em;
+  color: #C06540;
+}
+
+
+/* ── Golden "admit one" stub ── */
+.gh-ticket-stub {
+  position: relative;
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #D4A04A;
+  border: 1.8px solid #3B2114;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s ease,
+              opacity 0.35s ease;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Subtle lighter diagonal shimmer on stub */
+.gh-ticket-stub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -60deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.08) 6px,
+    rgba(255, 255, 255, 0.08) 12px
+  );
+}
+
+.gh-ticket-stub-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3B2114;
+  transform: rotate(180deg);
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ══════════════════════════════════════
+   TICKET TEAR ANIMATION ON HOVER
+   ══════════════════════════════════════ */
+
+/* Body slides slightly left, stub tears right */
+.gh-ticket:hover .gh-ticket-body {
+  transform: translateX(-6px);
+  box-shadow: -4px 0 12px rgba(43, 22, 12, 0.08);
+}
+
+.gh-ticket:hover .gh-ticket-stub {
+  transform: translateX(10px);
+  box-shadow: 6px 0 18px rgba(43, 22, 12, 0.22);
+}
+
+/* Dashed perf line "opens up" on hover via body::after separation */
+.gh-ticket:hover .gh-ticket-body::after {
+  border-right-color: rgba(59, 33, 20, 0.6);
+  right: -4px;
+}
+
+/* Notch punch-out also moves with the body */
+.gh-ticket:hover .gh-ticket-body::before {
+  right: -10px;
+}
+
+/* Slight card lift */
+.gh-ticket:hover {
+  filter: drop-shadow(0 10px 28px rgba(43, 22, 12, 0.18));
+}
+
+
+/* ═══ DARK-WAVE BRIDGE TO FOOTER ═══ */
+.gh-footer-wave {
+  position: relative;
+  margin-top: 60px;
+}
+.gh-footer-wave svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ═══ RESPONSIVE ═══ */
+
+@media (max-width: 1200px) {
+  .gh-tickets-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .gh-tickets-grid { grid-template-columns: repeat(2, 1fr); }
+  .gh-hero-grid    { gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  .gh-pinboard-section { padding: 90px 0 40px; }
+  .gh-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .gh-hero-left   { max-width: 100%; }
+  .gh-subcopy     { max-width: 100%; }
+  .gh-cta-btn     { justify-content: center; }
+  .gh-hero-right  { display: none; }
+  .gh-tickets-grid { grid-template-columns: 1fr; gap: 14px; }
+  .gh-heading     { font-size: 3.4rem; }
+}

@@ -1,0 +1,967 @@
+/* ══════════════════════════════════════════════════════════════
+   HOW IT WORKS PAGE — Full-Width Professional Redesign
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Page wrapper ─────────────────────────────────────────── */
+.hiw-page {
+  background: var(--cream, #FBF3E4);
+  color: var(--text-dark, #2B160C);
+  overflow-x: hidden;
+}
+
+/* Merged Seamless Background Gradient matching Home page:
+   Starts at warm amber (#F1C682) at the Promise Band, blends through
+   terracotta/ochre into rich espresso & dark chocolate (#2B1408 -> #1B0B04) */
+.hiw-merged-blend {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(
+    180deg,
+    #F1C682 0%,
+    #F1C682 18%,
+    #E1A653 32%,
+    #C67D28 44%,
+    #8C451A 56%,
+    #5A2810 68%,
+    #2B1408 80%,
+    #241007 92%,
+    #1B0B04 100%
+  );
+  color: #FBF3E4;
+}
+
+.hiw-merged-blend .hiw-heading,
+.hiw-merged-blend .hiw-subtitle {
+  color: #FBF3E4;
+}
+
+.hiw-merged-blend .hiw-copy {
+  color: #F7E2B6;
+}
+
+.hiw-page-wrap {
+  font-family: var(--font-body, "Inter", sans-serif);
+}
+
+/* ── Full-width section container ─────────────────────────── */
+.hiw-section {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 5vw, 6rem);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HERO BANNER
+   ══════════════════════════════════════════════════════════════ */
+.hiw-hero-banner {
+  background: var(--cream, #FBF3E4);
+  padding-top: 3rem;
+  position: relative;
+  width: 100%;
+}
+.hiw-hero-wave-top {
+  display: block;
+  width: 100%;
+  height: 50px;
+  position: absolute;
+  top: -48px;
+  left: 0;
+}
+.hiw-hero-inner {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 6rem);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2rem, 5vw, 6rem);
+  flex-wrap: wrap;
+}
+.hiw-hero-left {
+  flex: 1 1 400px;
+}
+.hiw-hero-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 900;
+  color: var(--espresso, #2B160C);
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.hiw-hero-right {
+  flex: 1 1 350px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.5rem;
+}
+.hiw-hero-desc {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  color: var(--text-mid, #5a4030);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 540px;
+}
+
+/* Nav pills row */
+.hiw-nav-pills {
+  width: 100%;
+  padding: 0 clamp(2rem, 5vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hiw-nav-pill {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  background: #9C4318;
+  color: #FFFFFF;
+  border: 1.8px solid #2B160C;
+  border-radius: var(--radius-pill, 50px);
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #28140B;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+.hiw-nav-pill:hover {
+  background: #B85328;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #28140B;
+}
+.hiw-nav-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #28140B;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TWO WAYS HOME
+   ══════════════════════════════════════════════════════════════ */
+.hiw-two-ways {
+  padding-top: clamp(4rem, 7vw, 7rem);
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+}
+.hiw-ways-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.hiw-ways-left {
+  flex: 1 1 300px;
+}
+.hiw-ways-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hiw-eyebrow {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  color: var(--rust, #B85328);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  letter-spacing: 0.03em;
+  margin: 0 0 0.5rem;
+}
+.hiw-heading {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--espresso, #2B160C);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Toggle pills */
+.hiw-toggle {
+  display: flex;
+  background: var(--sand, #F7E2B6);
+  border-radius: var(--radius-pill, 50px);
+  padding: 5px;
+  gap: 0;
+}
+.hiw-toggle button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-pill, 50px);
+  border: none;
+  background: transparent;
+  color: var(--text-mid, #5a4030);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+  min-width: 130px;
+}
+.hiw-toggle button.active {
+  background: var(--rust, #B85328);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(184,83,40,0.3);
+}
+.hiw-toggle-main {
+  font-weight: 700;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.3;
+}
+.hiw-toggle-sub {
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  opacity: 0.8;
+  line-height: 1.3;
+}
+
+/* Mascot next to toggle */
+.hiw-mascot-svg {
+  width: 90px;
+  height: auto;
+}
+.hiw-toggle-mascot {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+/* ── Meet section ─────────────────────────────────────────── */
+.hiw-meet {
+  display: flex;
+  gap: clamp(2rem, 5vw, 6rem);
+  flex-wrap: wrap;
+  margin-bottom: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+.hiw-meet-left {
+  flex: 1 1 420px;
+}
+.hiw-subtitle {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--espresso, #2B160C);
+  margin: 0 0 1.25rem;
+  line-height: 1.15;
+}
+.hiw-copy {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--text-mid, #5a4030);
+  line-height: 1.75;
+  margin: 0;
+}
+.hiw-copy-italic {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  color: var(--rust, #B85328);
+  line-height: 1.6;
+  margin: 1.5rem 0 0;
+}
+.hiw-meet-right {
+  flex: 1.2 1 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flight Path Card (Imported / Order upon request) */
+.hiw-flight-card {
+  width: 100%;
+  max-width: 640px;
+  background: #ffffff;
+  border: 2px solid #2B160C;
+  border-radius: var(--radius-xl, 1.75rem);
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(43, 22, 12, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hiw-flight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(43, 22, 12, 0.12);
+}
+.hiw-flight-card-inner {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+.hiw-flight-arc-svg {
+  width: 100%;
+  height: auto;
+  min-height: 280px;
+  display: block;
+}
+
+/* Dubai card */
+.hiw-dubai-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--sand, #F7E2B6);
+  border: 2px solid #2B160C;
+  border-radius: var(--radius-xl, 1.75rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem) 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(43, 22, 12, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hiw-dubai-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(43, 22, 12, 0.12);
+}
+.hiw-dubai-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hiw-sun-circle {
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #F4A527 25%, rgba(244,165,39,0.35) 60%, transparent 100%);
+  border-radius: 50%;
+  margin-bottom: -24px;
+  position: relative;
+  z-index: 1;
+}
+.hiw-skyline-svg {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  z-index: 2;
+}
+.hiw-dubai-label {
+  display: block;
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: 1.35rem;
+  color: var(--espresso, #2B160C);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ── Step Cards ───────────────────────────────────────────── */
+.hiw-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.hiw-step-card {
+  background: #fff;
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.25rem, 2vw, 1.5rem);
+  border-radius: 16px;
+  border: 1.5px solid #E0D5C8;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.hiw-step-card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+}
+.hiw-step-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--cream, #FBF3E4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.hiw-step-num {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  color: var(--espresso, #2B160C);
+  margin: 0 0 0.3rem;
+}
+.hiw-step-title {
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  color: var(--espresso, #2B160C);
+  margin: 0 0 0.6rem;
+}
+.hiw-step-desc {
+  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  color: var(--text-muted, #8a7060);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PUPPY PASSPORT — Exact Match with Image 1
+   Framed Guilloché passport box, 3 stamped shapes & scroll-triggered stamp landing
+   ══════════════════════════════════════════════════════════════ */
+.hiw-promise-band {
+  background: transparent;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+  width: 100%;
+}
+
+.hiw-passport-frame {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  background-color: #FAF4E6;
+  /* Guilloché security pattern - subtle overlapping concentric circles like official passport paper */
+  background-image: 
+    radial-gradient(circle at center, transparent 72%, rgba(184, 83, 40, 0.05) 73%, rgba(184, 83, 40, 0.05) 75%, transparent 76%),
+    radial-gradient(circle at center, transparent 48%, rgba(184, 83, 40, 0.04) 49%, rgba(184, 83, 40, 0.04) 51%, transparent 52%);
+  background-size: 48px 48px, 24px 24px;
+  border: 2px solid #2B160C;
+  border-radius: 28px;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 5rem);
+  position: relative;
+  box-shadow: 0 10px 40px rgba(43, 22, 12, 0.12);
+}
+
+/* Subtle paw watermarks floating in the passport paper */
+.hiw-passport-paws {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.hiw-p-paw {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.18;
+}
+.hpp-1 { top: 18px; left: 100px; transform: rotate(-15deg); }
+.hpp-2 { top: 40px; left: 165px; transform: rotate(20deg); }
+.hpp-3 { top: 120px; left: 180px; transform: rotate(-8deg); }
+
+.hiw-passport-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+.hiw-passport-eyebrow {
+  display: inline-block;
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  color: #B85328;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  letter-spacing: 0.02em;
+  background: rgba(241, 198, 130, 0.45);
+  padding: 2px 10px;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+.hiw-passport-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  color: var(--espresso, #2B160C);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* 3 Stamp Columns */
+.hiw-passport-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  position: relative;
+  z-index: 2;
+}
+
+.hiw-stamp-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Initial Stamp State (pre-stamp elevation / invisible before scrolled) */
+.hiw-stamp-shape {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.2rem);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.2;
+  transform: scale(1.3) translateY(-20px);
+}
+
+/* Real-time Stamped State when scrolled into view */
+.hiw-passport-stamps.is-stamped .hiw-stamp-shape {
+  opacity: 1;
+}
+
+.hiw-passport-stamps.is-stamped .sc-1 .hiw-stamp-shape {
+  animation: stampDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: 0.1s;
+}
+
+.hiw-passport-stamps.is-stamped .sc-2 .hiw-stamp-shape {
+  animation: stampDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: 0.25s;
+}
+
+.hiw-passport-stamps.is-stamped .sc-3 .hiw-stamp-shape {
+  animation: stampDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes stampDown {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) translateY(-30px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hiw-stamp-shape:hover {
+  transform: scale(1.05) translateY(-3px) !important;
+}
+
+/* Stamp 1: Circle */
+.stamp-circle {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px dashed #B85328;
+  padding: 6px;
+  background: transparent;
+}
+.stamp-circle-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid #B85328;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Stamp 2: Rectangle with rounded corners */
+.stamp-rectangle {
+  width: 175px;
+  height: 145px;
+  border-radius: 18px;
+  border: 2px dashed #2B7A58;
+  padding: 6px;
+  background: transparent;
+}
+.stamp-rect-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  border: 1.5px solid #2B7A58;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Stamp 3: Oval */
+.stamp-oval {
+  width: 185px;
+  height: 135px;
+  border-radius: 50% / 40%;
+  border: 2px dashed #5C3D2E;
+  padding: 6px;
+  background: transparent;
+  transform: rotate(-4deg);
+}
+.stamp-oval-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% / 40%;
+  border: 1.5px solid #5C3D2E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Stamp Typography & Icons */
+.stamp-icon {
+  width: 32px;
+  height: 32px;
+}
+.stamp-label {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #B85328;
+  line-height: 1.25;
+}
+.stamp-label-green {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2B7A58;
+  line-height: 1.25;
+}
+.stamp-label-brown {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #5C3D2E;
+  line-height: 1.25;
+}
+
+.hiw-stamp-desc {
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  color: #5A4030;
+  line-height: 1.65;
+  max-width: 340px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hiw-passport-stamps {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DELIVERY & COLLECTION
+   ══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   DELIVERY & COLLECTION — Full Match with Image 1
+   ══════════════════════════════════════════════════════════════ */
+.hiw-delivery-section {
+  padding-top: clamp(4rem, 6vw, 6rem);
+}
+.hiw-delivery-header-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.hiw-delivery-header-wrap .hiw-heading {
+  margin: 0;
+  color: var(--espresso, #2B160C);
+  font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.hiw-delivery-sub-desc {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--text-mid, #5A4030);
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 0 clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.hiw-delivery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: flex-start;
+}
+.hiw-delivery-left {
+  flex: 1 1 480px;
+}
+.hiw-delivery-text-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+.hiw-delivery-text-item {
+  display: flex;
+  flex-direction: column;
+}
+.hiw-delivery-item-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  color: var(--espresso, #2B160C);
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+.hiw-delivery-item-desc {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  color: var(--text-mid, #5A4030);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.hiw-delivery-right {
+  flex: 1.2 1 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hiw-delivery-flight-box {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  overflow: visible;
+}
+
+.hiw-delivery-scroll-svg {
+  width: 100%;
+  height: auto;
+  min-height: 280px;
+  display: block;
+  overflow: visible;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WHY CHOOSE US — Matching Image 1 (Open Layout, Outline Icons)
+   ══════════════════════════════════════════════════════════════ */
+.hiw-why-section {
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+.hiw-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: flex-start;
+}
+.hiw-why-left {
+  flex: 1 1 380px;
+}
+.hiw-why-left .hiw-heading {
+  margin: 0 0 1.5rem;
+  color: #FFFFFF !important;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.hiw-why-left-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 460px;
+}
+.hiw-why-left-text p {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: #FFFFFF !important;
+  opacity: 0.95;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hiw-why-right {
+  flex: 1.4 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3.5vw, 3rem);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.hiw-why-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  padding: 0;
+}
+.hiw-why-icon-wrap {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hiw-why-svg-icon {
+  width: 38px;
+  height: 38px;
+  stroke: #F1C682 !important; /* Radiant gold amber stroke for rich visibility on dark blend */
+}
+.hiw-why-svg-icon circle {
+  fill: #F1C682 !important;
+}
+.hiw-why-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.hiw-why-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: #FFFFFF !important;
+  margin: 0;
+  line-height: 1.25;
+}
+.hiw-why-desc {
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  color: #FFFFFF !important;
+  opacity: 0.92;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CTA CARD
+   ══════════════════════════════════════════════════════════════ */
+.hiw-cta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  background: linear-gradient(135deg, #FBF3E4 0%, #F7E2B6 100%);
+  border: 2px solid rgba(212, 160, 74, 0.4);
+  border-radius: var(--radius-xl, 1.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+.hiw-cta-content {
+  flex: 1 1 380px;
+}
+.hiw-cta-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--espresso, #2B160C);
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+.hiw-cta-desc {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: var(--text-mid, #5a4030);
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+.hiw-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.hiw-btn-whatsapp {
+  background: var(--espresso, #2B160C);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-pill, 50px);
+  border: none;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.hiw-btn-whatsapp:hover {
+  background: var(--cocoa, #3A1F12);
+  transform: translateY(-1px);
+}
+.hiw-btn-puppies {
+  background: #9C4318;
+  color: #FFFFFF;
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius-pill, 50px);
+  border: 1.8px solid #2B160C;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #28140B;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+.hiw-btn-puppies:hover {
+  background: #B85328;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #28140B;
+}
+.hiw-btn-puppies:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #28140B;
+}
+.hiw-cta-illustration {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hiw-cta-mascot {
+  width: 160px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+
+/* Tablet — 768px */
+@media (max-width: 768px) {
+  .hiw-hero-inner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hiw-hero-title {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+  .hiw-ways-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hiw-ways-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .hiw-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hiw-delivery {
+    flex-direction: column;
+  }
+  .hiw-why {
+    flex-direction: column;
+  }
+}
+
+/* Mobile — 480px */
+@media (max-width: 480px) {
+  .hiw-section {
+    padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2rem);
+  }
+  .hiw-hero-inner {
+    padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2rem);
+  }
+  .hiw-hero-title {
+    font-size: 2.5rem;
+  }
+  .hiw-nav-pills {
+    padding: 0 clamp(1.25rem, 4vw, 2rem) clamp(1.5rem, 3vw, 2.5rem);
+    gap: 0.5rem;
+  }
+  .hiw-nav-pill {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+  }
+  .hiw-toggle button {
+    padding: 0.6rem 1.2rem;
+    min-width: 100px;
+  }
+  .hiw-steps {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .hiw-delivery-grid {
+    grid-template-columns: 1fr;
+  }
+  .hiw-cta-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hiw-cta-buttons {
+    justify-content: center;
+  }
+  .hiw-promise-band {
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem);
+  }
+}

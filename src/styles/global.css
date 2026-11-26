@@ -1,0 +1,273 @@
+/* ══════════════════════════════════════════════════════════════
+   GLOBAL STYLES — TeddyPups U.A.E. Clone
+   ══════════════════════════════════════════════════════════════ */
+@import "./tokens.css";
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Global Text Selection (Warm Amber #F3C677 with Paw Accent & Dark Espresso #241108) ── */
+::selection {
+  background-color: #F3C677;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Cellipse cx='14' cy='18' rx='4.2' ry='3.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='9' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='12.5' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='16' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='19.5' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  color: #241108 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+::-moz-selection {
+  background-color: #F3C677;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Cellipse cx='14' cy='18' rx='4.2' ry='3.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='9' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='12.5' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='16' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='19.5' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  color: #241108 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Explicit selector coverage across all headings, body text, and interactive elements */
+h1::selection, h2::selection, h3::selection, h4::selection, h5::selection, h6::selection,
+p::selection, span::selection, a::selection, li::selection, strong::selection, em::selection,
+div::selection, label::selection, input::selection, textarea::selection {
+  background-color: #F3C677;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Cellipse cx='14' cy='18' rx='4.2' ry='3.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='9' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='12.5' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='16' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='19.5' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  color: #241108 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+h1::-moz-selection, h2::-moz-selection, h3::-moz-selection, h4::-moz-selection, h5::-moz-selection, h6::-moz-selection,
+p::-moz-selection, span::-moz-selection, a::-moz-selection, li::-moz-selection, strong::-moz-selection, em::-moz-selection,
+div::-moz-selection, label::-moz-selection, input::-moz-selection, textarea::-moz-selection {
+  background-color: #F3C677;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Cellipse cx='14' cy='18' rx='4.2' ry='3.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='9' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='12.5' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='16' cy='9.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3Ccircle cx='19.5' cy='11.5' r='1.6' fill='%23DFA650' opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  color: #241108 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Hide native OS white cursor on mouse devices so only the custom paw cursor is visible */
+@media (hover: hover) and (pointer: fine) {
+  html, body, *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text-dark);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img { max-width: 100%; display: block; }
+a   { color: inherit; }
+button { font-family: inherit; }
+ul  { list-style: none; }
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Container ──────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
+}
+
+@media (min-width: 768px)  { .container { padding: 0 var(--sp-6); } }
+@media (min-width: 1440px) { .container { padding: 0 var(--sp-8); } }
+
+h1, h2 {
+  font-family: var(--font-display);
+}
+
+/* ── Merged Seamless Background (Journey -> Passport -> Families) ── */
+.merged-journey-to-families {
+  position: relative;
+  overflow-x: clip; /* Preserves position: sticky inside PuppyJourneySection */
+  background: linear-gradient(
+    180deg,
+    #F1C682 0%,
+    #F1C682 28%,
+    #E1A653 38%,
+    #C67D28 47%,
+    #8C451A 54%,
+    #5A2810 60%,
+    #2B1408 67%,
+    #241007 82%,
+    #1B0B04 100%
+  );
+}
+
+/* ── Section title helper ───────────────────────────────────── */
+.section-eyebrow {
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--rust);
+  margin-bottom: var(--sp-2);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-3xl);
+  color: var(--text-dark);
+  line-height: 1.15;
+  margin-bottom: var(--sp-3);
+}
+
+.section-sub {
+  font-size: var(--text-base);
+  color: var(--text-mid);
+  max-width: 560px;
+  margin: 0 auto var(--sp-5);
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .section-eyebrow {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .section-heading { font-size: var(--text-4xl); }
+}
+
+/* ── Pill Buttons (3D Reference Style) ───────────────────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-pill.filled {
+  background-color: #9C4318;
+  color: #FFFFFF;
+  border: none;
+  padding: 13px 34px;
+  box-shadow: 0 6px 0 #28140B;
+}
+
+.btn-pill.filled:hover {
+  background-color: #A94C1E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #28140B;
+}
+
+.btn-pill.filled:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #28140B;
+}
+
+.btn-pill.outlined {
+  background-color: transparent;
+  color: #28140B;
+  border: 1.8px solid #28140B;
+  padding: 12px 30px;
+  box-shadow: none;
+}
+
+.btn-pill.outlined:hover {
+  background-color: rgba(40, 20, 11, 0.06);
+  transform: translateY(-2px);
+}
+
+.btn-pill.outlined:active {
+  transform: translateY(2px);
+  background-color: rgba(40, 20, 11, 0.12);
+}
+
+/* ── Scroll‑reveal animation ────────────────────────────────── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger children */
+.scroll-reveal.revealed .stagger { animation: fadeSlideUp 0.6s var(--ease-out) both; }
+.scroll-reveal.revealed .stagger:nth-child(1) { animation-delay: 0s; }
+.scroll-reveal.revealed .stagger:nth-child(2) { animation-delay: 0.1s; }
+.scroll-reveal.revealed .stagger:nth-child(3) { animation-delay: 0.2s; }
+.scroll-reveal.revealed .stagger:nth-child(4) { animation-delay: 0.3s; }
+.scroll-reveal.revealed .stagger:nth-child(5) { animation-delay: 0.4s; }
+.scroll-reveal.revealed .stagger:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-3deg); }
+  75%      { transform: rotate(3deg); }
+}
+
+/* ── Scallop shape (reusable) ───────────────────────────────── */
+.scallop-top {
+  width: 100%;
+  height: 24px;
+  background:
+    radial-gradient(circle at 50% 0%, var(--cream) 15px, transparent 15px);
+  background-size: 30px 24px;
+}
+
+.scallop-bottom {
+  width: 100%;
+  height: 24px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--cream) 15px, transparent 15px);
+  background-size: 30px 24px;
+}
+
+/* ── Paw prints decorative ──────────────────────────────────── */
+.paw-deco {
+  display: inline-block;
+  font-size: 0.9rem;
+  opacity: 0.3;
+  user-select: none;
+}
+
+/* ── Home Page Container with Overflow Clipping ─────────────── */
+.home-page-container {
+  width: 100%;
+  overflow-x: clip;
+  position: relative;
+}

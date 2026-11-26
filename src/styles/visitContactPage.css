@@ -1,0 +1,867 @@
+/* ══════════════════════════════════════════════════════════════
+   VISIT & CONTACT PAGE — Full Screen Standalone Editorial View
+   Warm cream/sand palette (#FBF0D4 / #F7E8C3), awning showroom card,
+   "Dear TeddyPups," ruled paper letter form, mascot, and dark wave
+   transition into full espresso footer.
+   ══════════════════════════════════════════════════════════════ */
+
+.contact-page {
+  background: #FBF0D4;
+  color: var(--text-dark, #2B160C);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--font-body, "Inter", sans-serif);
+  width: 100%;
+}
+
+.contact-hero-section {
+  position: relative;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: 0;
+  background: linear-gradient(180deg, #FBF0D4 0%, #F7E8C3 60%, #F1DCAB 100%);
+  width: 100%;
+}
+
+/* Cream scalloped top transition from sticky navbar */
+.contact-wave-top {
+  display: block;
+  width: 100%;
+  height: clamp(30px, 4vw, 50px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* ── Top Header Banner (Full Screen from Left to Right) ───────── */
+.contact-header-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 4vw, 4.5rem) clamp(24px, 4vw, 64px) clamp(2rem, 3.5vw, 3.5rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 6rem);
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+.contact-header-left {
+  flex: 1 1 clamp(420px, 45vw, 650px);
+}
+
+.contact-main-heading {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(3.8rem, 6.8vw, 6.5rem);
+  font-weight: 800;
+  color: #2B160C;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.contact-header-right {
+  flex: 1 1 clamp(380px, 40vw, 600px);
+  max-width: 650px;
+}
+
+.contact-header-desc {
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  color: #5C3D2E;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Two Column Content Grid (Full Screen from Left to Right) ── */
+.contact-grid-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 clamp(24px, 4vw, 64px) clamp(4rem, 6vw, 7rem);
+  display: flex;
+  gap: clamp(2.5rem, 4.5vw, 5.5rem);
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .contact-grid-container {
+    flex-direction: column;
+    padding: 0 clamp(16px, 3vw, 32px) clamp(3rem, 5vw, 5rem);
+    gap: 2.5rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LEFT COLUMN: Direct Contact & Showroom Card
+   ══════════════════════════════════════════════════════════════ */
+.contact-left-col {
+  flex: 0 0 clamp(380px, 32vw, 480px);
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .contact-left-col {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* WhatsApp Big Green Action Button */
+.contact-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content;
+  padding: 0.95rem 2.2rem;
+  background: #196F43;
+  color: #FFFFFF;
+  border: 2px solid #0E4227;
+  border-radius: 50px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #0E4227, 0 8px 18px rgba(14, 66, 39, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.contact-whatsapp-btn:hover {
+  background: #125432;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0E4227, 0 12px 24px rgba(14, 66, 39, 0.45);
+}
+
+.contact-whatsapp-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0E4227;
+}
+
+/* Direct Contact Lines (call us / email) */
+.contact-direct-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-line-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-line-label {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: clamp(1.4rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  color: #8A4A22;
+  letter-spacing: 0.02em;
+}
+
+.contact-line-val {
+  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  color: #2B160C;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-line-val:hover {
+  color: #B85328;
+  text-decoration: underline;
+}
+
+/* Showroom Card with Awning Canopy */
+.contact-showroom-card {
+  background: #FFFDF8;
+  border: 2.2px solid #2B160C;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 rgba(43, 22, 12, 0.16), 0 12px 28px rgba(43, 22, 12, 0.12);
+}
+
+/* Striped Awning Top */
+.showroom-awning {
+  width: 100%;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    #A84B29 0px,
+    #A84B29 24px,
+    #FFFDF8 24px,
+    #FFFDF8 48px
+  );
+  border-bottom: 2.2px solid #2B160C;
+}
+
+.showroom-card-body {
+  padding: 1.75rem 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.showroom-card-left {
+  flex: 1;
+}
+
+.showroom-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+  color: #2B160C;
+  margin: 0 0 0.65rem;
+  line-height: 1.25;
+}
+
+.showroom-desc {
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  color: #5C3D2E;
+  line-height: 1.55;
+  margin: 0 0 0.85rem;
+}
+
+.showroom-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2B160C;
+  margin: 0 0 1.25rem;
+}
+
+.showroom-paw-icon {
+  font-size: 1rem;
+}
+
+.showroom-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.8rem;
+  background: #FFFDF8;
+  color: #2B160C;
+  border: 1.8px solid #2B160C;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #2B160C;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.showroom-maps-btn:hover {
+  background: #F7E2B6;
+  transform: translateY(-1px);
+}
+
+.showroom-photo-arch {
+  width: 120px;
+  height: 150px;
+  border-radius: 60px 60px 8px 8px;
+  border: 2.2px solid #2B160C;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #F7E2B6;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.showroom-puppy-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT COLUMN: "Dear TeddyPups," Postcard / Letter Form
+   ══════════════════════════════════════════════════════════════ */
+.contact-right-col {
+  flex: 1 1 0;
+  width: 100%;
+}
+
+.contact-letter-card {
+  width: 100%;
+  background: #FFFDF8;
+  border: 2.5px solid #2B160C;
+  border-radius: 22px;
+  padding: clamp(2rem, 3.5vw, 3.5rem);
+  box-shadow: 0 8px 0 rgba(43, 22, 12, 0.16), 0 16px 36px rgba(43, 22, 12, 0.12);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.letter-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.letter-salutation {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 800;
+  color: #2B160C;
+  margin: 0;
+}
+
+/* Stitched Leather Stamp on Top Right */
+.letter-stitched-stamp {
+  width: 68px;
+  height: 68px;
+  background: #F4DFB8;
+  border: 2.2px dashed #9C683B;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.stamp-paw {
+  font-size: 2rem;
+  color: #8A4A22;
+}
+
+/* Alert Box for Missing Fields matching reference */
+.letter-error-alert {
+  background: #FCE2D8;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(196, 78, 56, 0.25);
+  animation: fadeInAlert 0.25s ease-out;
+}
+
+@keyframes fadeInAlert {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-error-title {
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #2B160C;
+  margin: 0 0 6px;
+}
+
+.letter-error-list {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.letter-error-list li {
+  font-size: 0.96rem;
+  color: #2B160C;
+  line-height: 1.55;
+}
+
+/* Prose Rows (Fill-in-the-blank style) */
+.letter-prose-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  color: #3A2012;
+  line-height: 2.2;
+}
+
+.letter-word {
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 500;
+  color: #3A2012;
+}
+
+.letter-inline-input {
+  border: none;
+  border-bottom: 2px dotted #8C5C38;
+  background: transparent;
+  font-family: inherit;
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 600;
+  color: #2B160C;
+  padding: 2px 8px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.letter-inline-input:focus {
+  border-bottom: 2px solid #2B160C;
+  background: rgba(247, 226, 182, 0.25);
+}
+
+/* Highlighted Error State matching user image */
+.letter-inline-input.has-error {
+  background: #FCE2D8 !important;
+  border-bottom: 2px solid #C44E38 !important;
+  border-radius: 4px 4px 0 0;
+}
+
+.letter-inline-input::placeholder {
+  color: #B59E8C;
+  font-weight: 400;
+}
+
+.name-input {
+  min-width: 220px;
+  flex: 1 1 240px;
+}
+
+.phone-input {
+  min-width: 200px;
+  flex: 1 1 200px;
+}
+
+.email-input {
+  min-width: 200px;
+  flex: 1 1 220px;
+}
+
+.loc-input {
+  min-width: 180px;
+  flex: 1 1 200px;
+}
+
+.letter-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.letter-inline-select {
+  border: none;
+  border-bottom: 2px dotted #8C5C38;
+  background: transparent;
+  font-family: inherit;
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 600;
+  color: #2B160C;
+  padding: 2px 26px 2px 8px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.letter-inline-select:focus {
+  border-bottom: 2px solid #2B160C;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+  font-size: 0.9rem;
+  color: #8C5C38;
+}
+
+/* Ruled Lined Notebook Area */
+.letter-notes-container {
+  margin-top: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.letter-notes-prompt {
+  display: block;
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  color: #8A4A22;
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.letter-ruled-paper-textarea {
+  width: 100%;
+  border: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 38px,
+    rgba(140, 92, 56, 0.24) 39px,
+    rgba(140, 92, 56, 0.24) 40px
+  );
+  line-height: 40px;
+  font-family: inherit;
+  font-size: clamp(1.1rem, 1.3vw, 1.25rem);
+  color: #2B160C;
+  padding: 0 4px;
+  min-height: 160px;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.letter-ruled-paper-textarea:focus {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(247, 226, 182, 0.15),
+    rgba(247, 226, 182, 0.15) 38px,
+    rgba(140, 92, 56, 0.35) 39px,
+    rgba(140, 92, 56, 0.35) 40px
+  );
+}
+
+/* Submit Row matching user reference */
+.letter-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.letter-signoff {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+  font-weight: 700;
+  color: #5C3D2E;
+  margin: 0;
+}
+
+.letter-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2.4rem;
+  background: #8B3A18;
+  color: #FFFFFF;
+  border: 2px solid #2B160C;
+  border-radius: 50px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #28140B, 0 8px 18px rgba(43, 22, 12, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.letter-send-btn:hover {
+  background: #A64720;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #28140B, 0 12px 24px rgba(43, 22, 12, 0.35);
+}
+
+.letter-send-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #28140B;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SEALING -> ENVELOPE -> MAILBOX -> FLAG ANIMATION STAGES
+   ══════════════════════════════════════════════════════════════ */
+
+.contact-letter-card.is-sealing {
+  transform: scale(0.97) translateY(-8px);
+  opacity: 0.95;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.sealing-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Transition Stage Container */
+.contact-transition-stage {
+  width: 100%;
+  min-height: 480px;
+  background: #FFFDF8;
+  border: 2.5px solid #2B160C;
+  border-radius: 22px;
+  padding: 3rem 2rem;
+  box-shadow: 0 8px 0 rgba(43, 22, 12, 0.16), 0 16px 36px rgba(43, 22, 12, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Envelope Falling into Mailbox Slot */
+.transition-envelope {
+  width: 160px;
+  height: 110px;
+  position: relative;
+  z-index: 3;
+}
+
+.transition-envelope.dropping {
+  animation: dropEnvelopeIntoSlot 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.transition-envelope.dropped {
+  opacity: 0;
+  transform: translateY(85px) scale(0.3);
+}
+
+@keyframes dropEnvelopeIntoSlot {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.05);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(85px) scale(0.3);
+  }
+}
+
+.envelope-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(43, 22, 12, 0.18));
+}
+
+/* Mailbox on Wooden Post */
+.transition-mailbox {
+  width: 180px;
+  height: 200px;
+  margin-top: -20px;
+  position: relative;
+  z-index: 2;
+}
+
+.mailbox-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Side Flag Springing Up */
+.transition-flag {
+  transform-origin: 155px 65px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.transition-flag.is-down {
+  transform: rotate(0deg);
+}
+
+.transition-flag.is-flipped-up {
+  transform: rotate(-90deg);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GOLDEN-AMBER "MESSAGE RECEIVED!" CARD (#EAB86B / #F1C682)
+   ══════════════════════════════════════════════════════════════ */
+
+.contact-received-card {
+  width: 100%;
+  background: linear-gradient(135deg, #F1C682 0%, #EAB86B 100%);
+  border: 2.2px solid #2B160C;
+  border-radius: 22px;
+  padding: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+  box-shadow: 0 8px 0 rgba(43, 22, 12, 0.16), 0 16px 36px rgba(43, 22, 12, 0.14);
+  text-align: center;
+  position: relative;
+  animation: receivedCardPop 0.4s cubic-bezier(0.34, 1.25, 0.64, 1);
+  box-sizing: border-box;
+}
+
+@keyframes receivedCardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Subtle Animated Paw Trail Stepping Toward Card */
+.received-paw-trail {
+  position: absolute;
+  top: -16px;
+  right: 28px;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.trail-paw {
+  font-size: 1.4rem;
+  opacity: 0;
+  display: inline-block;
+  animation: pawStepIn 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+.trail-paw.p1 { animation-delay: 0.15s; transform: rotate(18deg); }
+.trail-paw.p2 { animation-delay: 0.35s; transform: rotate(-12deg); }
+.trail-paw.p3 { animation-delay: 0.55s; transform: rotate(22deg); }
+.trail-paw.p4 { animation-delay: 0.75s; transform: rotate(-15deg); }
+
+@keyframes pawStepIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(10px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Brown Mailbox Icon at Top */
+.received-mailbox-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.received-mailbox-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.received-title {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  color: #2B160C;
+  margin: 0 0 1rem;
+  line-height: 1.1;
+}
+
+.received-desc {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  color: #3A2012;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto 2.2rem;
+  font-weight: 500;
+}
+
+/* Dark Green WhatsApp us Button */
+.received-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: #196F43;
+  color: #FFFFFF;
+  border: 2px solid #0E4227;
+  border-radius: 50px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #0E4227, 0 8px 18px rgba(14, 66, 39, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  margin-bottom: 1.75rem;
+}
+
+.received-whatsapp-btn:hover {
+  background: #125432;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0E4227, 0 12px 24px rgba(14, 66, 39, 0.45);
+}
+
+.received-whatsapp-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0E4227;
+}
+
+.received-wa-icon {
+  font-size: 1.25rem;
+}
+
+.received-reset-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6B3A1C;
+  text-decoration: underline;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  transition: color 0.15s;
+}
+
+.received-reset-btn:hover {
+  color: #2B160C;
+}
+
+/* Mascot at bottom right of letter card */
+.contact-mascot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 1.5rem;
+}
+
+.contact-mascot-bubble {
+  position: relative;
+  background: #FFFDF9;
+  border: 2px solid #2B160C;
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2B160C;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 40px;
+  margin-bottom: 4px;
+}
+
+.contact-mascot-svg {
+  width: 100px;
+  height: 100px;
+}
+
+/* Footer Wave Transition */
+.contact-footer-wave-wrap {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.contact-footer-wave-svg {
+  display: block;
+  width: 100%;
+  height: clamp(50px, 6vw, 90px);
+}

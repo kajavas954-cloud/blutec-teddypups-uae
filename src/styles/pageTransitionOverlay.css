@@ -1,0 +1,332 @@
+/* ══════════════════════════════════════════════════════════════
+   PAGE TRANSITION OVERLAY
+   Storybook Maltipoo illustration with scalloped edge & instant (0s) dismissal
+   ══════════════════════════════════════════════════════════════ */
+
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #FBF0D4;
+  background: linear-gradient(145deg, #FBF0D4 0%, #F8E8C4 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+  /* Instant 0s roll-up dismissal when exiting */
+  transition: transform 0s, opacity 0s, visibility 0s;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Active transition stage */
+.page-transition-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: none;
+}
+
+/* ── Subtle Diagonal Crosshatch / Lattice Backdrop ── */
+.overlay-lattice-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(184, 83, 40, 0.035) 0,
+      rgba(184, 83, 40, 0.035) 1px,
+      transparent 0,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(184, 83, 40, 0.035) 0,
+      rgba(184, 83, 40, 0.035) 1px,
+      transparent 0,
+      transparent 28px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Small Paw Print Near Top Center ── */
+.overlay-top-paw {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.top-paw-svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ── Center Stage & Storybook Mascot ── */
+.overlay-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.overlay-mascot-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Trailing Warm-Brown Paw Prints to the Left ── */
+.overlay-paw-trail {
+  position: absolute;
+  left: -54px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.trail-paw-svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.35;
+  transform: rotate(-12deg);
+  animation: pawStepTrail 1.1s infinite ease-in-out;
+}
+
+.trail-paw-svg.p1 {
+  animation-delay: 0s;
+  width: 16px;
+  height: 16px;
+}
+
+.trail-paw-svg.p2 {
+  animation-delay: 0.22s;
+  width: 18px;
+  height: 18px;
+}
+
+.trail-paw-svg.p3 {
+  animation-delay: 0.44s;
+  width: 21px;
+  height: 21px;
+}
+
+@keyframes pawStepTrail {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.92) rotate(-12deg);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(-3px) scale(1.08) rotate(-9deg);
+  }
+}
+
+/* ── Refined Storybook Maltipoo Mascot ── */
+.overlay-puppy-mascot {
+  width: 155px;
+  height: 145px;
+  position: relative;
+}
+
+.storybook-puppy-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: storybookBob 0.8s infinite ease-in-out;
+}
+
+/* Gentle storybook breathing/bobbing motion */
+@keyframes storybookBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Soft ground shadow expands/contracts with bob */
+.ground-shadow {
+  transform-origin: 78px 133px;
+  animation: shadowPulse 0.8s infinite ease-in-out;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(0.88);
+    opacity: 0.08;
+  }
+}
+
+/* Pom-pom tail gentle wag */
+.storybook-tail {
+  transform-origin: 36px 80px;
+  animation: pomPomWag 0.65s infinite ease-in-out alternate;
+}
+
+@keyframes pomPomWag {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* Soft ear curl sway */
+.storybook-ear.ear-left {
+  transform-origin: 62px 42px;
+  animation: earCurlSwayL 0.8s infinite ease-in-out;
+}
+
+.storybook-ear.ear-right {
+  transform-origin: 106px 42px;
+  animation: earCurlSwayR 0.8s infinite ease-in-out;
+}
+
+@keyframes earCurlSwayL {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes earCurlSwayR {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* ── Handwritten Script Caption: "every puppy is family" ── */
+.overlay-caption {
+  margin-top: 1.15rem;
+  font-family: var(--font-handwritten, 'Caveat', cursive);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #4A2613;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+  user-select: none;
+  line-height: 1.15;
+}
+
+/* ── Scalloped Bottom Edge with Dashed Inner Stitch Line ── */
+.overlay-scallop-trim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.scallop-trim-svg {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-bottom: -1px;
+}
+
+/* ── Responsive Scaling ── */
+@media (max-width: 480px) {
+  .overlay-top-paw {
+    top: 16px;
+  }
+
+  .top-paw-svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .overlay-puppy-mascot {
+    width: 125px;
+    height: 118px;
+  }
+
+  .overlay-paw-trail {
+    left: -40px;
+    bottom: 14px;
+    gap: 6px;
+  }
+
+  .trail-paw-svg.p1 {
+    width: 13px;
+    height: 13px;
+  }
+
+  .trail-paw-svg.p2 {
+    width: 15px;
+    height: 15px;
+  }
+
+  .trail-paw-svg.p3 {
+    width: 17px;
+    height: 17px;
+  }
+
+  .overlay-caption {
+    font-size: 1.85rem;
+    margin-top: 0.85rem;
+  }
+
+  .overlay-scallop-trim {
+    height: 24px;
+  }
+
+  .scallop-trim-svg {
+    height: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .overlay-puppy-mascot {
+    width: 165px;
+    height: 155px;
+  }
+
+  .overlay-caption {
+    font-size: 2.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .overlay-paw-trail {
+    left: -60px;
+    bottom: 24px;
+    gap: 12px;
+  }
+}

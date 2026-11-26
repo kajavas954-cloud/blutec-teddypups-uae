@@ -1,0 +1,441 @@
+/* ══════════════════════════════════════════════════════════════
+   MEET THE PUPS — FULL-SCREEN SCROLL-LINKED 3D DOOR RUNWAY
+   ══════════════════════════════════════════════════════════════ */
+
+.meet-pups-section {
+  background: #F8EED9;
+  height: 300vh;
+  position: relative;
+}
+
+.meet-pups-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  min-height: 560px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Top Bar: Title on Left, Button on Right ───────────────── */
+.meet-pups-top-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-6) 24px 0;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .meet-pups-top-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--sp-6) 36px 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .meet-pups-top-bar {
+    padding: var(--sp-6) 54px 0;
+  }
+}
+
+.meet-pups-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-4xl);
+  color: #2B160C;
+  line-height: 1.1;
+  margin-bottom: var(--sp-2);
+}
+
+@media (min-width: 768px) {
+  .meet-pups-title {
+    font-size: 3.1rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .meet-pups-title {
+    font-size: 3.5rem;
+  }
+}
+
+.meet-pups-subtitle {
+  font-size: 1.05rem;
+  color: #6E5343;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.meet-pups-cta-btn {
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STAGE — takes up all remaining space below the header
+   ══════════════════════════════════════════════════════════════ */
+.meet-pups-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+/* ── Doors Viewport & Track ────────────────────────────────── */
+.doors-viewport {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  overflow: visible; /* let doors breathe without clipping */
+  position: relative;
+}
+
+.doors-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 36px 0 24px;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .doors-track {
+    gap: 36px;
+    padding: 0 64px 0 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .doors-track {
+    gap: 52px;
+    padding: 0 96px 0 54px;
+  }
+}
+
+/* ── Walking Puppy Mascot Tracking Along Ledge ─────────────── */
+.ledge-walking-mascot {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  width: 90px;
+  height: auto;
+  z-index: 12;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .ledge-walking-mascot {
+    width: 105px;
+    bottom: 2px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ledge-walking-mascot {
+    width: 120px;
+    bottom: 4px;
+  }
+}
+
+.walking-puppy-mascot {
+  flex-shrink: 0;
+  width: 80px;
+  height: 70px;
+  margin-bottom: 2px;
+  align-self: flex-end;
+  animation: puppyWalk 3.5s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .walking-puppy-mascot {
+    width: 110px;
+    height: 95px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .walking-puppy-mascot {
+    width: 130px;
+    height: 112px;
+  }
+}
+
+@keyframes puppyWalk {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-4px) rotate(1deg); }
+  100% { transform: translateY(0); }
+}
+
+.walking-puppy-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(43, 22, 12, 0.15));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INDIVIDUAL DOOR COLUMN
+   ══════════════════════════════════════════════════════════════ */
+.door-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Metadata Header Above Door ────────────────────────────── */
+.door-meta-header {
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 160px;
+}
+
+@media (min-width: 768px) {
+  .door-meta-header {
+    width: 200px;
+    min-height: 60px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .door-meta-header {
+    width: 230px;
+    min-height: 64px;
+    margin-bottom: 16px;
+  }
+}
+
+.door-puppy-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #2B160C;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+
+@media (min-width: 1440px) {
+  .door-puppy-name {
+    font-size: 1.3rem;
+  }
+}
+
+.door-puppy-details {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #6E5343;
+  line-height: 1.3;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3D INTERACTIVE DOOR UNIT
+   The arch is a wide, semicircular-topped rectangle.
+   Width ≈ 160–230px, height ≈ 56–60% of sticky viewport.
+   ══════════════════════════════════════════════════════════════ */
+.door-unit {
+  position: relative;
+  width: 160px;
+  height: 260px;
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .door-unit {
+    width: 200px;
+    height: 330px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .door-unit {
+    width: 230px;
+    height: 380px;
+  }
+}
+
+/* ── Interior (Visible When Door Swings Open) ──────────────── */
+.door-interior {
+  position: absolute;
+  inset: 0;
+  /* Semicircular arch: radius = half the width */
+  border-radius: 115px 115px 8px 8px;
+  overflow: hidden;
+  background: #E8D2B6;
+  border: 2.6px solid #2B160C;
+  box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.door-revealed-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.door-unit.open .door-revealed-photo {
+  transform: scale(1.05);
+}
+
+.door-interior-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.door-video-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: #9C4318;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3D SWINGING ARCHED WOODEN DOOR LEAF
+   ══════════════════════════════════════════════════════════════ */
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 115px 115px 8px 8px;
+  border: 2.6px solid #2B160C;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+              box-shadow 0.65s ease,
+              filter 0.65s ease;
+  z-index: 5;
+  box-shadow: 0 6px 16px rgba(43, 22, 12, 0.2);
+  will-change: transform;
+}
+
+/* Door swings INWARD into the doghouse (opening inside rather than outside) */
+.door-unit.open .door-leaf {
+  transform: rotateY(78deg) rotateX(-1deg);
+  box-shadow: 4px 4px 22px rgba(0, 0, 0, 0.3);
+  filter: brightness(0.92);
+}
+
+.door-unit.open .door-available-tag {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Inner Arched Inset Molding */
+.door-molding-arch {
+  position: absolute;
+  inset: 14px 16px 10px 16px;
+  border: 1.6px solid rgba(255, 255, 255, 0.28);
+  border-radius: 100px 100px 6px 6px;
+  pointer-events: none;
+}
+
+/* Center Paw Watermark */
+.door-paw-emblem {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  opacity: 0.3;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+/* Vertical Center Dividing Line */
+.door-center-line {
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+/* Brass Doorknob */
+.door-brass-knob {
+  position: absolute;
+  right: 16px;
+  top: 60%;
+  width: 9px;
+  height: 9px;
+  background: #E8B458;
+  border-radius: 50%;
+  border: 1.5px solid #2B160C;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Available Tag (Rotated, top-right) */
+.door-available-tag {
+  position: absolute;
+  top: 20px;
+  right: -6px;
+  background: #FFFFFF;
+  border: 1.6px solid #2B160C;
+  border-radius: 14px;
+  padding: 3px 11px;
+  transform: rotate(14deg);
+  box-shadow: 0 2px 6px rgba(43, 22, 12, 0.15);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.door-available-tag span {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2B160C;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WOODEN FLOOR PLANK (BOTTOM)
+   ══════════════════════════════════════════════════════════════ */
+.wooden-floor-plank {
+  width: 100%;
+  height: 20px;
+  background: #E2BA84;
+  border-top: 2.6px solid #2B160C;
+  position: relative;
+  box-shadow: inset 0 -3px 6px rgba(43, 22, 12, 0.15);
+  flex-shrink: 0;
+}
+
+.wood-grain-line {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(43, 22, 12, 0.12);
+}

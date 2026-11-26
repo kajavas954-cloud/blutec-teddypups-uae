@@ -1,0 +1,356 @@
+/* ══════════════════════════════════════════════════════════════
+   TWO WAYS TO MEET YOUR PUPPY — FULL-BLEED SIGNPOST & FLIGHT ARC
+   ══════════════════════════════════════════════════════════════ */
+
+.ways-section {
+  background: var(--sand);
+  padding: var(--sp-12) 0 var(--sp-12);
+  overflow: hidden;
+  position: relative;
+  border: none;
+  margin: 0;
+}
+
+.ways-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .ways-inner {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ways-inner {
+    padding: 0 32px;
+  }
+}
+
+/* ── Large Centered Fraunces Heading ───────────────────────── */
+.ways-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 5.4vw, 4.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #2B160C;
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+@media (min-width: 1440px) {
+  .ways-heading {
+    margin-bottom: var(--sp-4);
+  }
+}
+
+/* ── Stage Grid (Stacked on Mobile, 2-Column + Center Post on Desktop) ── */
+.ways-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  align-items: start;
+  position: relative;
+}
+
+@media (min-width: 960px) {
+  .ways-stage {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+}
+
+/* ── Columns ────────────────────────────────────────────────── */
+.ways-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 960px) {
+  .ways-col-left {
+    padding-top: 90px;
+    padding-right: 16px;
+  }
+
+  .ways-col-right {
+    padding-top: 70px;
+    padding-left: 16px;
+  }
+}
+
+/* ── Left: Showroom Window + Dubai Skyline ─────────────────── */
+.showroom-scene {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 270px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .showroom-scene {
+    height: 300px;
+  }
+}
+
+.dubai-skyline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.showroom-frame-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+  margin-right: 40px;
+}
+
+.showroom-awning {
+  width: 196px;
+  height: 22px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 2.4px solid #2B160C;
+  border-radius: 5px 5px 2px 2px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 rgba(43, 22, 12, 0.16);
+  position: relative;
+  z-index: 3;
+}
+
+.showroom-awning span:nth-child(odd) {
+  background: #A84420;
+}
+
+.showroom-awning span:nth-child(even) {
+  background: #FFFFFF;
+}
+
+.showroom-photo-box {
+  width: 176px;
+  height: 205px;
+  background: #FBF3E4;
+  border: 2.6px solid #2B160C;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(43, 22, 12, 0.18);
+}
+
+@media (min-width: 1440px) {
+  .showroom-awning {
+    width: 214px;
+    height: 24px;
+  }
+  .showroom-photo-box {
+    width: 192px;
+    height: 225px;
+  }
+}
+
+.showroom-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showroom-caption {
+  font-family: var(--font-handwritten);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #2B160C;
+  line-height: 1.15;
+  margin-top: 6px;
+}
+
+/* ── Center Wooden Signpost + Mascot ───────────────────────── */
+.ways-signpost-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  order: -1;
+}
+
+@media (min-width: 960px) {
+  .ways-signpost-col {
+    order: 0;
+    width: 340px;
+    margin: 0 -65px;
+    z-index: 5;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ways-signpost-col {
+    width: 400px;
+    margin: 0 -75px;
+  }
+}
+
+.signpost-svg {
+  width: 310px;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 960px) {
+  .signpost-svg {
+    width: 380px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .signpost-svg {
+    width: 420px;
+  }
+}
+
+.signpost-svg-text {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  fill: #2B160C;
+}
+
+.ways-mascot-svg {
+  width: 105px;
+  height: auto;
+  margin-top: -112px;
+  margin-right: 48px;
+  position: relative;
+  z-index: 6;
+  filter: drop-shadow(0 4px 8px rgba(43, 22, 12, 0.16));
+}
+
+@media (min-width: 1440px) {
+  .ways-mascot-svg {
+    width: 122px;
+    margin-top: -124px;
+    margin-right: 54px;
+  }
+}
+
+/* ── Right: Korea -> Dubai Curved Flight Scene ─────────────── */
+.flight-scene {
+  width: 100%;
+  max-width: 500px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .flight-scene {
+    height: 300px;
+  }
+}
+
+.flight-arc-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flight-city-label {
+  font-family: var(--font-handwritten);
+  font-size: 24px;
+  font-weight: 700;
+  fill: #2B160C;
+}
+
+/* ── Copy & CTA Below Illustrations ────────────────────────── */
+.ways-copy {
+  max-width: 420px;
+  margin-top: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.ways-copy p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: #4A3222;
+  line-height: 1.65;
+}
+
+@media (min-width: 1440px) {
+  .ways-copy p {
+    font-size: 1.15rem;
+  }
+}
+
+/* ── Ways to Meet CTA Buttons: Matching Warm Rust Filled Pill ── */
+.ways-cta,
+.ways-cta.btn-pill,
+.ways-cta.btn-pill.filled {
+  background-color: #9C4318 !important;
+  color: #FFFFFF !important;
+  border: 1.8px solid #28140B !important;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  padding: 13px 34px;
+  border-radius: 9999px;
+  box-shadow: 0 6px 0 #28140B;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: var(--sp-1);
+}
+
+.ways-cta:hover,
+.ways-cta.btn-pill:hover,
+.ways-cta.btn-pill.filled:hover {
+  background-color: #A94C1E !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #28140B;
+}
+
+.ways-cta:active,
+.ways-cta.btn-pill:active,
+.ways-cta.btn-pill.filled:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #28140B;
+}
+
+.ways-cta:focus-visible {
+  outline: 3px solid #EDB366;
+  outline-offset: 2px;
+}
+
+/* Single moving mascot anchor at base of signpost */
+.ways-mascot-anchor {
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 80px;
+  pointer-events: none;
+}

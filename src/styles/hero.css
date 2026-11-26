@@ -1,0 +1,438 @@
+/* ══════════════════════════════════════════════════════════════
+   HERO SECTION & CLOUD SCALLOPED THEATER (IMAGE REFERENCE REPLICA)
+   ══════════════════════════════════════════════════════════════ */
+
+.hero {
+  background: linear-gradient(180deg, #FDF9F0 0%, #F9EBD2 55%, #F7E4C4 100%);
+  position: relative;
+  overflow: visible; /* Prevent any clipping of text or bubbles */
+}
+
+/* ── Hero Content ───────────────────────────────────────────── */
+.hero-content {
+  text-align: center;
+  padding: var(--sp-8) 0 var(--sp-3);
+  position: relative;
+  z-index: 5;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-handwritten);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--rust);
+  margin-bottom: var(--sp-2);
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-4xl);
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+
+.hero-sub {
+  font-size: var(--text-base);
+  color: var(--text-mid);
+  max-width: 520px;
+  margin: 0 auto var(--sp-6);
+  line-height: 1.65;
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-top: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+/* ── EXACT 3D BUTTONS ───────────────────────────────────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-pill.filled {
+  background-color: #9C4318;
+  color: #FFFFFF;
+  border: none;
+  padding: 13px 34px;
+  box-shadow: 0 6px 0 #28140B;
+}
+
+.btn-pill.filled:hover {
+  background-color: #A94C1E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #28140B;
+}
+
+.btn-pill.filled:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #28140B;
+}
+
+.btn-pill.outlined {
+  background-color: transparent;
+  color: #28140B;
+  border: 1.8px solid #28140B;
+  padding: 12px 30px;
+  box-shadow: none;
+}
+
+.btn-pill.outlined:hover {
+  background-color: rgba(40, 20, 11, 0.06);
+  transform: translateY(-2px);
+}
+
+.btn-pill.outlined:active {
+  transform: translateY(2px);
+  background-color: rgba(40, 20, 11, 0.12);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PEEK THEATER (Puppies Snugly In Pocket Behind Quilted Cloud)
+   ══════════════════════════════════════════════════════════════ */
+.peek-theater {
+  position: relative;
+  width: 100%;
+  margin-top: 48px; /* Generous vertical clearance from buttons */
+  overflow: visible !important; /* Never clip speech bubbles */
+}
+
+/* ── Puppy & Mascot Row (Layer 1: Behind Front Wall) ─────────── */
+.peek-puppy-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 70px var(--sp-4) 0; /* 70px top padding ensures full visibility of speech bubble text */
+  min-width: max-content;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -115px; /* Deep overlap: bottom 115px is hidden behind cloud wall */
+}
+
+/* Each peek slot */
+.peek-slot {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+/* Controlled pop-up: translates up by 26px only */
+.puppy-slot.popped {
+  transform: translateY(-26px);
+  z-index: 10;
+}
+
+/* 
+   MASCOT IS STATIC / NEVER POPS UP
+   Explicitly override any transform on hover, focus, or pop
+*/
+.mascot-slot,
+.mascot-slot:hover,
+.mascot-slot.popped {
+  transform: none !important;
+  cursor: default;
+  z-index: 5;
+}
+
+/* Tall Arched Photo Window */
+.puppy-slot {
+  width: 110px;
+  height: 200px;
+}
+
+@media (min-width: 768px) {
+  .puppy-slot {
+    width: 135px;
+    height: 225px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .puppy-slot {
+    width: 146px;
+    height: 240px;
+  }
+}
+
+.arched-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 65px 65px 0 0;
+  overflow: hidden;
+  border: 2.4px solid #2B160C;
+  box-shadow: 0 6px 16px rgba(43, 22, 12, 0.22);
+  background: #E8D2B4;
+}
+
+.arched-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.peek-slot:hover .arched-img {
+  transform: scale(1.06);
+}
+
+/* ── Speech Bubble (Pop Up Caption Tag with Clear Visibility) ── */
+.speech-bubble {
+  position: absolute;
+  top: -46px;
+  background: #FFFFFF;
+  border: 2px solid #2B160C;
+  border-radius: 20px;
+  padding: 5px 16px;
+  box-shadow: 0 4px 14px rgba(43, 22, 12, 0.18);
+  white-space: nowrap;
+  animation: bubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  z-index: 99;
+  pointer-events: none;
+}
+
+.speech-bubble .bubble-text {
+  font-family: var(--font-handwritten);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2B160C;
+  line-height: 1.15;
+  display: block;
+}
+
+.speech-bubble .bubble-tail {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #2B160C;
+}
+
+.speech-bubble .bubble-tail::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #FFFFFF;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Curly Mascot Puppy (Exact Video Match) ─────────────────── */
+.mascot-slot {
+  width: 140px;
+  height: 200px;
+  transform: none !important;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .mascot-slot {
+    width: 160px;
+    height: 225px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .mascot-slot {
+    width: 170px;
+    height: 240px;
+  }
+}
+
+.curly-mascot-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.mascot-svg-detailed {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(43, 22, 12, 0.22));
+}
+
+/* Mascot Speech Bubble ("hm?") */
+.mascot-speech-bubble {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFFFFF;
+  border: 1.8px solid #1F110B;
+  border-radius: 16px;
+  padding: 4px 14px;
+  box-shadow: 0 4px 12px rgba(43, 22, 12, 0.16);
+  white-space: nowrap;
+  animation: bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.mascot-bubble-text {
+  font-family: var(--font-handwritten);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1F110B;
+  display: block;
+}
+
+.mascot-bubble-tail {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #1F110B;
+}
+
+.mascot-bubble-tail::after {
+  content: "";
+  position: absolute;
+  bottom: 1.8px;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #FFFFFF;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LAYER 2: SCALLOPED QUILTED CLOUD WALL WITH STITCHES (FRONT)
+   ══════════════════════════════════════════════════════════════ */
+.quilted-cloud-wall {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-top: -12px;
+  pointer-events: none;
+}
+
+.hero-mascot-anchor {
+  position: absolute;
+  top: 14px;
+  left: 28%;
+  width: 90px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.scallop-svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-bottom: -1px;
+}
+
+.quilt-body {
+  width: 100%;
+  height: 170px;
+  background-color: #F8EED9;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .quilt-body {
+    height: 200px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .quilt-body {
+    height: 240px;
+  }
+}
+
+/* Diamond Quilting Lattice Cross-Hatch Grid — fades smoothly into next section */
+.quilt-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(195, 155, 115, 0.3) 1.2px, transparent 1.2px),
+    linear-gradient(-45deg, rgba(195, 155, 115, 0.3) 1.2px, transparent 1.2px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+}
+
+/* ── Responsive Refinements ─────────────────────────────────── */
+@media (min-width: 768px) {
+  .hero-heading {
+    font-size: var(--text-5xl);
+  }
+  .hero-eyebrow {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .scallop-svg {
+    height: 68px;
+  }
+  .peek-puppy-row {
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-heading {
+    font-size: var(--text-6xl);
+  }
+  .hero-eyebrow {
+    font-size: 2.15rem;
+  }
+  .peek-puppy-row {
+    gap: 26px;
+  }
+}

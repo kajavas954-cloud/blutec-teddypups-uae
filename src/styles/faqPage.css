@@ -1,0 +1,488 @@
+/* ══════════════════════════════════════════════════════════════
+   FAQ PAGE — Standalone Corkboard Pinned Notes Layout
+   Rich terracotta/rust-brown background (#8F4423), scalloped top,
+   sniff search sidebar, full-screen corkboard frame, cream folded-corner notes,
+   and dark wave transition into espresso footer.
+   ══════════════════════════════════════════════════════════════ */
+
+.faq-page {
+  background: #8F4423;
+  color: #FBF3E4;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--font-body, "Inter", sans-serif);
+  width: 100%;
+}
+
+.faq-board-section {
+  position: relative;
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  padding-bottom: 0;
+  background: linear-gradient(180deg, #9C4B27 0%, #8F4423 45%, #7C391B 100%);
+  width: 100%;
+}
+
+/* Scalloped cloud edge divider from navbar matching Image 1 */
+.faq-scallop-cloud-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: radial-gradient(circle at 50% 0%, #FFFDF8 14px, transparent 15px);
+  background-size: 28px 22px;
+  z-index: 5;
+}
+
+/* ── Main Two-Column Full-Screen Layout Container ────────────── */
+.faq-layout-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 4vw, 4.5rem) clamp(24px, 4vw, 64px) clamp(4rem, 6vw, 7rem);
+  display: flex;
+  gap: clamp(2.5rem, 4.5vw, 5.5rem);
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .faq-layout-container {
+    flex-direction: column;
+    padding: clamp(2rem, 3vw, 3rem) clamp(16px, 3vw, 32px) clamp(3rem, 5vw, 5rem);
+    gap: 2.5rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LEFT SIDEBAR ("Sniff out a question")
+   ══════════════════════════════════════════════════════════════ */
+.faq-sidebar {
+  flex: 0 0 clamp(360px, 30vw, 460px);
+  max-width: 480px;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .faq-sidebar {
+    position: static;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* Heading with Fraunces Italic flourishes matching Image 1 */
+.faq-page-heading {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-style: italic;
+  font-size: clamp(3.8rem, 5.8vw, 6rem);
+  font-weight: 800;
+  color: #FBF3E4;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+
+.faq-heading-word {
+  display: block;
+}
+
+.faq-page-subtitle {
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  color: #F7E2B6;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+  max-width: 420px;
+}
+
+/* "sniff out a question" cursive label matching Image 1 */
+.faq-sniff-label {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 700;
+  color: #F7E2B6;
+  margin: 0 0 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+/* Pill Search Input */
+.faq-search-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.faq-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.faq-search-svg {
+  display: block;
+}
+
+.faq-search-input {
+  width: 100%;
+  padding: 0.95rem 3rem 0.95rem 3.4rem;
+  background: #FFFDF9;
+  border: 2px solid #2B160C;
+  border-radius: 50px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  color: #2B160C;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(43, 22, 12, 0.16);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.faq-search-input::placeholder {
+  color: #9C8676;
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+}
+
+.faq-search-input:focus {
+  border-color: #F1C682;
+  box-shadow: 0 0 0 4px rgba(241, 198, 130, 0.4);
+}
+
+.faq-search-clear {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #E8D5B7;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 0.8rem;
+  color: #2B160C;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.faq-search-clear:hover {
+  background: #D4A76A;
+}
+
+/* Notes Counter (plain handwritten text matching Image 1) */
+.faq-notes-counter {
+  font-family: var(--font-handwritten, 'Patrick Hand', cursive);
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-weight: 700;
+  color: #F7E2B6;
+  margin-bottom: 1.75rem;
+}
+
+/* Mascot & Clean Question Bubble matching Image 1 */
+.faq-mascot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.faq-mascot-bubble {
+  position: relative;
+  background: #FFFDF9;
+  border: 2.2px solid #2B160C;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #2B160C;
+  margin-left: 65px;
+  margin-bottom: 4px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+.faq-mascot-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 14px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 6px 0 0;
+  border-color: #2B160C transparent transparent transparent;
+}
+
+.faq-sniff-mascot-svg {
+  width: 140px;
+  height: 140px;
+  display: block;
+}
+
+/* Ask Your Own Question Button (Vibrant WhatsApp Green as requested) */
+.faq-ask-btn-wrap {
+  width: 100%;
+}
+
+.faq-whatsapp-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.05rem 1.8rem;
+  background: #25D366; /* Vibrant WhatsApp Green */
+  color: #FFFFFF;
+  border: 2px solid #128C7E;
+  border-radius: 50px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #0E5E54, 0 8px 18px rgba(18, 140, 126, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.faq-whatsapp-cta-btn:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0E5E54, 0 12px 24px rgba(18, 140, 126, 0.45);
+}
+
+.faq-whatsapp-cta-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0E5E54;
+}
+
+.faq-whatsapp-bubble {
+  font-size: 1.25rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT CORKBOARD & PINNED NOTES (Placement & Pattern as Image 1)
+   ══════════════════════════════════════════════════════════════ */
+.faq-corkboard-frame {
+  flex: 1 1 0;
+  width: 100%;
+  margin-top: clamp(40px, 6vw, 90px); /* Aligns top frame with "sniff out a question" */
+  background: #B98048; /* Warm natural corkboard base */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 230, 180, 0.14) 0%, transparent 60%),
+    radial-gradient(#9B6532 1.3px, transparent 1.3px),
+    radial-gradient(#D8A26A 0.9px, #B98048 0.9px);
+  background-size: 100% 100%, 14px 14px, 20px 20px;
+  border: 7px solid #582C10; /* Solid dark wood border */
+  border-radius: 24px;
+  padding: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 2.5vw, 2.5rem);
+  box-shadow: 
+    inset 0 0 35px rgba(43, 22, 12, 0.45),
+    0 16px 48px rgba(0, 0, 0, 0.4);
+  position: relative;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .faq-corkboard-frame {
+    margin-top: 0;
+  }
+}
+
+.faq-corkboard-surface {
+  width: 100%;
+  position: relative;
+}
+
+/* 1-Column Wide Strip Note Stack inside Corkboard (Matches Image 1) */
+.faq-notes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.4rem, 2vw, 2rem);
+  width: 100%;
+}
+
+/* Individual Full-Width Pinned Horizontal Note */
+.faq-note-card {
+  position: relative;
+  background: #FFFDF8; /* Cream paper sheet */
+  border: 2px solid #2B160C;
+  border-radius: 4px;
+  box-shadow: 
+    0 4px 0 rgba(43, 22, 12, 0.12),
+    0 8px 18px rgba(43, 22, 12, 0.18);
+  padding: clamp(1.25rem, 1.8vw, 1.75rem) clamp(1.5rem, 2.2vw, 2.25rem);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  transform-origin: center top;
+  box-sizing: border-box;
+}
+
+.faq-note-card:hover {
+  transform: scale(1.015) !important;
+  box-shadow: 0 12px 28px rgba(43, 22, 12, 0.26);
+  z-index: 5;
+}
+
+/* Colored Pushpin pinned at top center */
+.faq-note-pin {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 32px;
+  z-index: 6;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));
+}
+
+.faq-pin-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Folded Corner flap at bottom-right with outline matching Image 1 */
+.faq-note-corner-fold {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Note Header (Question) */
+.faq-note-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.faq-note-question {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  font-weight: 800;
+  color: #2B160C;
+  line-height: 1.3;
+  margin: 0;
+  flex: 1;
+}
+
+.faq-note-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.faq-note-chevron.open {
+  transform: rotate(180deg);
+}
+
+.faq-chevron-svg {
+  display: block;
+}
+
+/* Expandable Answer */
+.faq-note-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.faq-note-body.is-open {
+  max-height: 800px;
+  opacity: 1;
+  padding-top: 1.25rem;
+  border-top: 1.5px dashed rgba(43, 22, 12, 0.18);
+  margin-top: 1.25rem;
+}
+
+.faq-note-answer {
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  line-height: 1.7;
+  color: #4A2E1B;
+  margin: 0;
+}
+
+/* Empty State */
+.faq-empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(255, 253, 247, 0.85);
+  border-radius: 12px;
+  border: 2px dashed #633618;
+}
+
+.faq-empty-paw {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.faq-empty-text {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 1.4rem;
+  color: #2B160C;
+  margin-bottom: 1.5rem;
+}
+
+.faq-reset-search-btn {
+  padding: 0.8rem 2rem;
+  background: #25D366;
+  color: #fff;
+  border: 2px solid #128C7E;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0E5E54;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.faq-reset-search-btn:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+}
+
+/* Footer Wave Transition */
+.faq-footer-wave-wrap {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.faq-footer-wave-svg {
+  display: block;
+  width: 100%;
+  height: clamp(50px, 6vw, 90px);
+}

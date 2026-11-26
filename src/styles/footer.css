@@ -1,0 +1,298 @@
+/* ══════════════════════════════════════════════════════════════
+   SITE FOOTER (DARK 3-COLUMN) — Full-Scale Desktop Proportions
+   Matches image_8d29a3.png: spacious 1400px layout, crescent moon,
+   sparkles, Fraunces display heading, puppy-in-basket SVG, and
+   handwritten warm-gold subheadings.
+   ══════════════════════════════════════════════════════════════ */
+
+.site-footer {
+  background: linear-gradient(180deg, #221008 0%, #1B0B04 55%, #140803 100%);
+  color: var(--text-light, #FBF3E4);
+  padding: clamp(5rem, 8vw, 7.5rem) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Warm radial glow near crescent moon */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: 4%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(251, 243, 228, 0.1) 0%, rgba(212, 160, 74, 0.05) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Sky Details (Crescent Moon, Sparkles, Subtle Paws) ────── */
+.footer-sky-accents {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.footer-moon-wrap {
+  position: absolute;
+  top: clamp(24px, 4vw, 52px);
+  right: clamp(20px, 5vw, 72px);
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 0 18px rgba(251, 243, 228, 0.55));
+  opacity: 0.92;
+}
+
+@media (min-width: 768px) {
+  .footer-moon-wrap {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.footer-moon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-sparkle {
+  position: absolute;
+  color: #E6B66C;
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.fs-1 { top: 10%; left: 32%; font-size: 12px; opacity: 0.45; }
+.fs-2 { top: 18%; left: 58%; font-size: 15px; opacity: 0.65; }
+.fs-3 { top: 8%; right: 20%; font-size: 11px; opacity: 0.5; }
+.fs-4 { top: 34%; right: 14%; font-size: 14px; opacity: 0.45; }
+.fs-5 { bottom: 26%; left: 46%; font-size: 11px; opacity: 0.35; }
+
+.footer-paw {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.06;
+}
+
+.fp-1 { top: 14%; left: 16%; transform: rotate(-18deg); }
+.fp-2 { top: 26%; left: 68%; transform: rotate(22deg); font-size: 15px; }
+.fp-3 { bottom: 22%; right: 8%; transform: rotate(-12deg); font-size: 20px; }
+
+/* ── Full-Width Spacious Inner Container ───────────────────── */
+.footer-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── 3-Column Proportional Grid ────────────────────────────── */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.25fr 0.85fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+@media (min-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+/* ── Column 1: Brand & Puppy-in-Basket ─────────────────────── */
+.footer-display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 4.5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #FBF3E4;
+  margin-bottom: 1.15rem;
+}
+
+.footer-brand-desc {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: #D9C8BA;
+  line-height: 1.65;
+  max-width: 440px;
+  margin-bottom: 2.25rem;
+}
+
+.puppy-basket-wrap {
+  width: 200px;
+  max-width: 100%;
+  margin-top: 0.5rem;
+}
+
+.puppy-basket-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.basket-puppy-head {
+  animation: float 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* ── Handwritten Warm-Gold Subheadings (Cols 2 & 3) ────────── */
+.footer-sub-heading {
+  font-family: var(--font-handwritten);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #E2A654;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Column 2: Explore Links ───────────────────────────────── */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #E9DDD2;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+  width: fit-content;
+}
+
+.footer-links a:hover {
+  color: #F1C682;
+  transform: translateX(4px);
+}
+
+/* ── Column 3: Say Hello & Social Pills ────────────────────── */
+.footer-contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.footer-whatsapp-line,
+.footer-contact-line {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #E9DDD2;
+}
+
+.footer-whatsapp-line strong {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.footer-whatsapp-line a,
+.footer-contact-line a {
+  color: #E9DDD2;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-whatsapp-line a:hover,
+.footer-contact-line a:hover {
+  color: #F1C682;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.25rem;
+  background: transparent;
+  border: 1.5px solid rgba(251, 243, 228, 0.35);
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FBF3E4;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-pill:hover {
+  background: rgba(212, 160, 74, 0.18);
+  border-color: #E2A654;
+  transform: translateY(-2px);
+}
+
+/* ── Bottom Bar with Subtle Full-Width Border ──────────────── */
+.footer-bottom {
+  border-top: 1px solid rgba(251, 243, 228, 0.12);
+  padding: 1.5rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-bottom-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.footer-copyright-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #BBA896;
+}
+
+.footer-emblem {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(226, 166, 84, 0.5);
+  flex-shrink: 0;
+}
+
+.footer-tagline {
+  font-family: var(--font-handwritten);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #E2A654;
+}
