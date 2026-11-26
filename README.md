@@ -73,4 +73,52 @@ git clone https://github.com/kajavas954-cloud/blutec-teddypups-uae.git
 cd blutec-teddypups-uae
 ```
 
-### 3. Install
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Creates the production build |
+| `npm run preview` | Previews the production build locally |
+
+## Build for Production
+
+To create an optimized production build, run:
+
+```bash
+npm run build
+```
+
+The generated production files are placed in the `dist/` directory.
+
+## Deployment
+
+The project is deployed using Vercel.
+
+**Live Website:** https://blutec-teddypups-uae.vercel.app/
+
+## Purpose
+
+This project was developed as a technical assignment for Blutec AI to demonstrate frontend development skills, component-based architecture, UI implementation, navigation, and deployment.
+
+---
+
+**Developed as part of the Blutec AI Technical Assignment.**
